@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7fb">
+    <link rel="icon" href="data:,">
+    <title>今日待办</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="intro">
+        <p class="eyebrow">把每一步，都安排好</p>
+        <h1>今日待办<span class="title-mark" aria-hidden="true">.</span></h1>
+        <p class="subtitle">写下要做的事，一件一件轻松完成。</p>
+      </header>
+
+      <section class="todo-card" aria-label="待办清单">
+        <form class="add-form" id="todo-form">
+          <label class="sr-only" for="todo-input">新增一项待办</label>
+          <input
+            id="todo-input"
+            name="todo"
+            type="text"
+            maxlength="120"
+            placeholder="接下来要做什么？"
+            autocomplete="off"
+            required
+          >
+          <button class="add-button" type="submit">
+            <span aria-hidden="true">+</span>
+            <span>添加</span>
+          </button>
+        </form>
+
+        <div class="list-heading">
+          <div>
+            <h2>我的清单</h2>
+            <p id="task-count" class="task-count">还没有待办</p>
+          </div>
+          <nav class="filters" aria-label="筛选待办">
+            <button type="button" class="filter-button is-selected" data-filter="all" aria-pressed="true">全部</button>
+            <button type="button" class="filter-button" data-filter="active" aria-pressed="false">未完成</button>
+            <button type="button" class="filter-button" data-filter="completed" aria-pressed="false">已完成</button>
+          </nav>
+        </div>
+
+        <ul class="todo-list" id="todo-list" aria-label="待办事项"></ul>
+        <div class="empty-state" id="empty-state">
+          <span class="empty-icon" aria-hidden="true">✓</span>
+          <p class="empty-title">清单整洁，思路清晰</p>
+          <p class="empty-hint">添加一项待办，开始安排今天吧。</p>
+        </div>
+        <p class="status-message" id="status-message" role="status" aria-live="polite"></p>
+      </section>
+
+      <footer class="page-footer">
+        <span class="save-indicator" aria-hidden="true"></span>
+        <span>待办会自动保存在这台设备的浏览器中</span>
+      </footer>
+    </main>
+  </body>
+</html>
