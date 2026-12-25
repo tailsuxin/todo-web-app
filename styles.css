@@ -185,6 +185,36 @@ h1 {
   font-weight: 650;
 }
 
+.list-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.clear-completed-button {
+  min-height: 34px;
+  padding: 0 11px;
+  border: 1px solid #e8eaf1;
+  border-radius: 9px;
+  background: #fff;
+  color: #737b91;
+  cursor: pointer;
+  font-size: 12px;
+  white-space: nowrap;
+  transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
+}
+
+.clear-completed-button:hover:not(:disabled) {
+  border-color: #e6b9bc;
+  background: #fff8f8;
+  color: #bd555d;
+}
+
+.clear-completed-button:disabled {
+  color: #b7bdc9;
+  cursor: not-allowed;
+}
+
 .todo-list {
   display: grid;
   gap: 8px;
@@ -395,9 +425,19 @@ h1 {
     width: 100%;
   }
 
+  .list-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
   .filter-button {
     flex: 1;
     padding: 8px 7px;
+  }
+
+  .clear-completed-button {
+    align-self: flex-end;
   }
 
   .delete-button {

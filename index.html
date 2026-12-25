@@ -40,11 +40,14 @@
             <h2>我的清单</h2>
             <p id="task-count" class="task-count">还没有待办</p>
           </div>
-          <nav class="filters" aria-label="筛选待办">
-            <button type="button" class="filter-button is-selected" data-filter="all" aria-pressed="true">全部</button>
-            <button type="button" class="filter-button" data-filter="active" aria-pressed="false">未完成</button>
-            <button type="button" class="filter-button" data-filter="completed" aria-pressed="false">已完成</button>
-          </nav>
+          <div class="list-actions">
+            <nav class="filters" aria-label="筛选待办">
+              <button type="button" class="filter-button is-selected" data-filter="all" aria-pressed="true">全部</button>
+              <button type="button" class="filter-button" data-filter="active" aria-pressed="false">未完成</button>
+              <button type="button" class="filter-button" data-filter="completed" aria-pressed="false">已完成</button>
+            </nav>
+            <button type="button" class="clear-completed-button" id="clear-completed" disabled>清除已完成</button>
+          </div>
         </div>
 
         <ul class="todo-list" id="todo-list" aria-label="待办事项"></ul>

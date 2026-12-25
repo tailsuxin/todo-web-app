@@ -6,6 +6,7 @@ const list = document.querySelector("#todo-list");
 const count = document.querySelector("#task-count");
 const emptyState = document.querySelector("#empty-state");
 const statusMessage = document.querySelector("#status-message");
+const clearCompletedButton = document.querySelector("#clear-completed");
 const filterButtons = document.querySelectorAll(".filter-button");
 
 let tasks = loadTasks();
@@ -54,7 +55,7 @@ function visibleTasks() {
 
 function render() {
   const completedCount = tasks.filter((task) => task.completed).length;
-  const remainingCount = tasks.length - completedCount;
+  clearCompletedButton.disabled = completedCount === 0;
   count.textContent = tasks.length === 0
     ? "还没有待办"
     : `共 ${tasks.length} 项 · 已完成 ${completedCount} 项`;
@@ -157,5 +158,15 @@ for (const button of filterButtons) {
     render();
   });
 }
+
+clearCompletedButton.addEventListener("click", () => {
+  const completedCount = tasks.filter((task) => task.completed).length;
+  if (completedCount === 0) return;
+
+  tasks = tasks.filter((task) => !task.completed);
+  const saved = saveTasks();
+  render();
+  if (saved) setStatus(`已清除 ${completedCount} 项已完成待办。`);
+});
 
 render();
